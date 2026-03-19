@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Data (too large for git)
+data/
+
+# MLflow database
+mlflow.db
+
+# keep mlartifacts — your model lives here
+# DO NOT add mlartifacts/ here
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
