@@ -1,0 +1,28 @@
+# Data paths relative to project root
+data:
+  training_path: "data/train.csv"
+  test_path: "data/test.csv"
+
+features:
+  drop_columns: 
+    - "id"
+    - "CustomerId"
+    - "Surname"
+  categorical: 
+    - "Geography"
+    - "Gender"
+  numerical: 
+    - "CreditScore"
+    - "Age"
+    - "Tenure"
+    - "Balance"
+    - "NumOfProducts"
+    - "HasCrCard"
+    - "IsActiveMember"
+    - "EstimatedSalary"
+  target: "Exited"
+
+model:
+  params:
+    learning_rate: 0.05
+    n_estimators: 100

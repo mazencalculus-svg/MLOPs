@@ -1,0 +1,46 @@
+[project]
+name = "mlops-zoomcamp"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+readme = "README.md"
+# Change this to 3.11 to support modern scikit-learn
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "scikit-learn>=1.5.0",
+    "pyyaml>=6.0.1",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "mlflow (>=3.10.1,<4.0.0)",
+    "flask-cors (>=6.0.0,<7.0.0)",
+    "fastapi (>=0.135.1,<0.136.0)",
+    "uvicorn (>=0.42.0,<0.43.0)",
+    "streamlit (>=1.55.0,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "mlops_zoomcamp", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# Add this section for your terminal commands
+[tool.poetry.scripts]
+prep = "mlops_zoomcamp.prep:main"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.2,<10.0.0)",
+    "bandit (>=1.9.4,<2.0.0)",
+    "safety (>=3.7.0,<4.0.0)"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.bandit]
+targets = ["src/mlops_zoomcamp"]
+recursive = true
