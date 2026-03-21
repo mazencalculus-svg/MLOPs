@@ -44,6 +44,9 @@ def mock_config():
                 "learning_rate": 0.05,
                 "n_estimators": 100,
             }
+            ,"path" :{
+                "model/model.pkl"
+            }
         }
     }
 @pytest.fixture

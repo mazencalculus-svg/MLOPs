@@ -1,7 +1,7 @@
 import logging
 import os
 from typing import Any
-
+import joblib
 import mlflow
 import mlflow.sklearn
 import pandas as pd
@@ -31,7 +31,7 @@ def evaluate(model, x_test: pd.DataFrame, y_test: pd.Series) -> dict:
 
 
 def run_training(config: dict) -> Any:
-
+    model_path = config["model"]["path"]
     x, y = load_data(
         path=config["data"]["training_path"],
         drop_columns=config["features"]["drop_columns"],
@@ -59,7 +59,7 @@ def run_training(config: dict) -> Any:
         metrics = evaluate(model, x_test, y_test)
         mlflow.log_metrics(metrics)
         logger.info("Metrics: %s", metrics)
-
+        joblib.dumb(model,model_path)
         mlflow.sklearn.log_model(model, "model")
 
     return model
