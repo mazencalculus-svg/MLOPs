@@ -43,7 +43,7 @@ def run_training(config: dict) -> Any:
 
     tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5001")
     mlflow.set_tracking_uri(tracking_uri)
-
+    mlflow.set_experiment("churn_model_training")
     with mlflow.start_run():
       
         mlflow.log_params(config["model"]["params"])
