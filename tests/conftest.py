@@ -1,6 +1,7 @@
 import pytest
 import pandas as pd
 from unittest.mock import patch, MagicMock
+import numpy as np
 @pytest.fixture
 def mock_csv(tmp_path):
     file_path = tmp_path / "mini_train.csv"
@@ -44,9 +45,8 @@ def mock_config():
                 "learning_rate": 0.05,
                 "n_estimators": 100,
             }
-            ,"path" :{
-                "model/model.pkl"
-            }
+            ,"path" : "model/model.pkl"
+            
         }
     }
 @pytest.fixture
@@ -67,6 +67,13 @@ def mock_df():
         'EstimatedSalary': [50000.0] * 10,
         'Exited': [0, 1] * 5
     })
+
+@pytest.fixture
+def mock_model():
+    model = MagicMock()
+    model.predict.return_value = np.array([1])
+    model.predict_proba.return_value = np.array([[0.2, 0.8]])
+    return model
 
 @pytest.fixture(autouse=True)
 def mock_mlflow():

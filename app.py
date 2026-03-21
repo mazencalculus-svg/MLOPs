@@ -3,12 +3,12 @@ import pandas as pd
 from mlops_zoomcamp.pipeline import get_pipeline
 from mlops_zoomcamp.utils.io import load_config
 import mlflow.sklearn
-
+import joblib
 app = FastAPI()
 
 config = load_config()
-model = mlflow.sklearn.load_model("mlartifacts/0/models/m-cd0ff9f273e642f0afaefc534cf37c8e/artifacts")
-
+model_path = config["model"]["path"]
+model = joblib.load(model_path)
 @app.get("/")
 def health_check():
     return {"status": "ok"}

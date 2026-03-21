@@ -59,7 +59,8 @@ def run_training(config: dict) -> Any:
         metrics = evaluate(model, x_test, y_test)
         mlflow.log_metrics(metrics)
         logger.info("Metrics: %s", metrics)
-        joblib.dumb(model,model_path)
+        os.makedirs(os.path.dirname(model_path), exist_ok=True)
+        joblib.dump(model,model_path)
         mlflow.sklearn.log_model(model, "model")
 
     return model
