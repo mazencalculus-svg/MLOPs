@@ -1,0 +1,10 @@
+mlflow.db
+readme.md
+mlartifacts/
+data/
+.vscode/
+.pytest_cache/
+tests/
+**/__pycache__
+**/*.pyc
+**/*.pyo
