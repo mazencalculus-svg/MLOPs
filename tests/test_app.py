@@ -56,5 +56,5 @@ def test_predict_probability_between_0_and_1(mock_model):
 
 def test_predict_invalid_input():
     response = client.post("/predict", json={"bad_field": 99})
-    # should either handle gracefully or return error
-    assert response.status_code in [200, 422, 500]
+    assert response.status_code == 422
+    assert "error" in response.json()
