@@ -1,5 +1,4 @@
 name: CI/CD Pipeline
-
 on:
   push:
     branches: [main]
@@ -9,37 +8,38 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.12'
-
       - name: Install dependencies
         run: pip install -r requirements.txt
-
       - name: Install package
         run: pip install -e .
-
       - name: Run tests
         run: pytest tests/ -v
 
-  deploy:
+  build:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'  
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+      - name: Build Docker image
+        run: docker build -t myapp:latest .
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
       - name: Install Railway CLI
         run: npm install -g @railway/cli
-
       - name: Deploy to Railway
         run: railway up --detach
         env:
