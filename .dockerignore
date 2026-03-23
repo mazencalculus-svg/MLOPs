@@ -1,5 +1,4 @@
 mlflow.db
-readme.md
 mlartifacts/
 data/
 .vscode/
