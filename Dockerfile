@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12-slim AS builder
 WORKDIR /src
 
 RUN pip install poetry
@@ -9,7 +9,12 @@ RUN poetry config virtualenvs.create false \
 
 COPY . /src
 
+FROM python:3.12-slim AS app
+WORKDIR /src
 
+COPY --from=builder /usr/local/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
+COPY --from=builder /usr/local/bin/ /usr/local/bin/
+COPY --from=builder /src .
 
 EXPOSE 8000 8501
 
